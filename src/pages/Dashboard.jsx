@@ -2,12 +2,10 @@ import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Card from '../components/Card'
 import Button from '../components/Button'
-import { getAllData } from '../services/storageService'
-import { runFinancialAnalysis } from '../core/financialBrain'
-import { calculate6DScore } from '../core/scoreEngine'
-import { generateActions } from '../core/actionEngine'
-import { generateRoadmap } from '../agents/roadmapAgent'
+import { getActiveProfileData } from '../services/profileService'
+import { runAgenticWorkflow } from '../agents/orchestrator'
 import { initDB } from '../services/indexedDBService'
+
 
 const Dashboard = () => {
   const navigate = useNavigate()
